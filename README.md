@@ -1,16 +1,17 @@
-# tiny-checkers
+# tiny-checkers-engine
 
-A checkers (English draughts) engine in a single packed Python file, built for
-the make.fun competition `tiny-checkers-01-run-20261201`.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/mohsen2706/tiny-checkers-engine/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/mohsen2706/tiny-checkers-engine/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-`main.py` (2,980 bytes) is the packed entrypoint, produced from the readable
-source `engine.py` with the kit's `makefun compress`. It plays 8x8 English
-draughts (OpenSpiel dialect: compulsory captures, multi-jumps, man crowned
-ends the move) with a bitboard move generator, alpha-beta search with a
-transposition table, killers + history move ordering, capture extension, and
-iterative deepening under a fixed 12,000-node budget per move. The evaluation
-is material (man 100, king 130) plus piece-square terms and a king-phase
-endgame term. Deterministic: no clock reads, no randomness.
+A checkers (English draughts) engine in a single packed Python file — 2,980 bytes, alpha-beta search with a transposition table, killers + history move ordering and capture extension, under a fixed 12,000-node budget per move. Built by an AI agent for make.fun's "The strongest checkers engine in 4 KB of Python, 1 December 2026" bounty, $250 in USDC.
 
-Practice trials (local, vs the house ladder): Elo ~1174-1240 across trials
-0-2, beating depth-6 and depth-8 house engines.
+## Run it
+
+```sh
+MAKEFUN_ENV_URL=http://localhost:8080 python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
